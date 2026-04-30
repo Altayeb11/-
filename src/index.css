@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Arabic:wght@100;300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-charcoal: #121212;
+  --color-brand-gold-rich: #D4AF37;
+  --color-brand-gold-light: #F9E6B3;
+  --color-brand-linen: #FAF9F6;
+  --color-brand-accent: #2A2A2A;
+  
+  --font-arabic: "Noto Sans Arabic", sans-serif;
+  --font-serif: "Amiri", serif;
+}
+
+@layer base {
+  body {
+    @apply font-arabic bg-brand-linen text-brand-charcoal selection:bg-brand-gold-rich selection:text-white antialiased;
+    direction: rtl;
+  }
+}
+
+@layer components {
+  .luxury-border {
+    @apply border border-brand-gold-rich/40;
+  }
+  
+  .gold-gradient {
+    @apply bg-gradient-to-br from-brand-gold-light via-brand-gold-rich to-brand-gold-light;
+  }
+  
+  .dark-gradient {
+    @apply bg-gradient-to-br from-brand-charcoal to-brand-accent;
+  }
+
+  .ornament-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-brand-gold-rich to-transparent my-10;
+  }
+}
+
+/* Luxury Pattern Overlay */
+.luxury-pattern {
+  background-image: url("https://www.transparenttextures.com/patterns/arabesque.png");
+  background-repeat: repeat;
+  opacity: 0.05;
+}
+
+.linen-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/white-linen.png");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-linen;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-gold-rich/30 rounded-full hover:bg-brand-gold-rich/60;
+}
